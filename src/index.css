@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cursor animations */
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor-indicator {
+  animation: blink 1s infinite;
+}
+
+@layer base {
+  html,
+  body {
+    @apply h-full bg-gray-50;
+  }
+
+  #root {
+    @apply h-full;
+  }
+}
+
+@layer components {
+  .editor-content {
+    @apply focus:outline-none min-h-[400px] p-4 text-gray-900 leading-relaxed;
+  }
+
+  .cursor-indicator {
+    @apply absolute w-0.5 h-5 animate-cursor-blink pointer-events-none;
+  }
+
+  .selection-indicator {
+    @apply absolute pointer-events-none bg-opacity-20;
+  }
+
+  .user-cursor-1 {
+    @apply bg-user-1;
+  }
+
+  .user-cursor-2 {
+    @apply bg-user-2;
+  }
+
+  .user-cursor-3 {
+    @apply bg-user-3;
+  }
+
+  .user-cursor-4 {
+    @apply bg-user-4;
+  }
+
+  .user-selection-1 {
+    @apply bg-user-1;
+  }
+
+  .user-selection-2 {
+    @apply bg-user-2;
+  }
+
+  .user-selection-3 {
+    @apply bg-user-3;
+  }
+
+  .user-selection-4 {
+    @apply bg-user-4;
+  }
+}
